@@ -3,47 +3,379 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AryanCreates — Ideas into Reality</title>
+  <meta name="theme-color" content="#faf9f6">
+
+  <title>AryanCreates — Ideas into Digital Experiences</title>
+  <meta name="description" content="The personal portfolio and creative space of Aryan Kumar. Explore projects, web development, and digital experiments.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
-  <nav>
-    <a class="logo" href="#">ARYAN<span>CREATES</span> ♛</a>
-    <div><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
-  </nav>
+
+  <div class="announcement">
+    <span class="status-dot"></span>
+    Building things, learning constantly.
+    <span class="announcement-extra">Welcome to my corner of the internet.</span>
+  </div>
+
+  <header class="header">
+    <nav class="navbar container">
+      <a class="logo" href="#home" aria-label="AryanCreates home">
+        ARYAN<span>CREATES</span><span class="crown">♛</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">What I do</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="nav-cta">Let's connect <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">✦ CREATIVE DEVELOPER · BUILDER · DREAMER</p>
-      <h1>Ideas are easy.<br><span>Creating them</span><br>is the fun part ♛</h1>
-      <p class="description">I'm Aryan. I build digital experiences, experiment with technology and turn ambitious ideas into reality.</p>
-      <a class="button" href="#projects">Explore my work ↗</a>
-    </section>
 
-    <section id="about">
-      <p class="eyebrow">01 / ABOUT ME</p>
-      <h2>Building possibilities,<br><span>one idea at a time.</span></h2>
-      <p>I'm a Computer Science student exploring software development, AI and the art of building useful things. Curiosity drives everything I create.</p>
-    </section>
+    <!-- HERO -->
+    <section class="hero container" id="home">
+      <div class="hero-content reveal">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          STUDENT · DEVELOPER · CREATOR
+        </div>
 
-    <section id="projects">
-      <p class="eyebrow">02 / SELECTED WORK</p>
-      <h2>Things I've built.</h2>
-      <div class="cards">
-        <article><h3>📊 Attendance Calculator</h3><p>A tool to calculate attendance and plan academic goals.</p><a href="https://github.com/Aryan-9907/Attendance-Calculator">View project ↗</a></article>
-        <article><h3>🌦️ WeatherGPT</h3><p>Weather forecasts and AI-powered assistance.</p><a href="https://github.com/Aryan-9907">Explore GitHub ↗</a></article>
-        <article><h3>🎮 Game Experiments</h3><p>Exploring multiplayer game development.</p><a href="https://github.com/Aryan-9907">Explore GitHub ↗</a></article>
+        <h1>
+          Turning ideas<br>
+          into <span class="gradient-text">digital</span><br>
+          experiences<span class="period">.</span>
+        </h1>
+
+        <p class="hero-description">
+          I'm Aryan — a computer science student exploring technology,
+          building useful products, and turning curious ideas into reality.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="button button-primary">
+            Explore my work <span>↗</span>
+          </a>
+          <a href="#about" class="button button-secondary">
+            A little about me <span>↓</span>
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span class="note-star">✳</span>
+          Currently learning, experimenting & building.
+        </div>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="art-glow"></div>
+
+        <div class="art-card">
+          <div class="art-card-top">
+            <span>ARYANCREATES</span>
+            <span class="art-menu">✳</span>
+          </div>
+
+          <div class="art-center">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-symbol">A<span>.</span></div>
+          </div>
+
+          <div class="art-card-bottom">
+            <span>IDEAS IN PROGRESS</span>
+            <span class="art-live"><i></i> ACTIVE</span>
+          </div>
+        </div>
+
+        <div class="floating-tag tag-top">✦ Curious by nature</div>
+        <div class="floating-tag tag-bottom">Code · Create · Repeat</div>
       </div>
     </section>
 
-    <section id="contact">
-      <p class="eyebrow">03 / YOUR TURN</p>
-      <h2>Got an idea?<br><span>Let's create it.</span></h2>
-      <a class="button" href="https://github.com/Aryan-9907">Find me on GitHub ↗</a>
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Areas of interest">
+      <div class="marquee-track">
+        <span>WEB DEVELOPMENT</span><i>✳</i>
+        <span>ARTIFICIAL INTELLIGENCE</span><i>✳</i>
+        <span>CREATIVE CODING</span><i>✳</i>
+        <span>BUILDING PRODUCTS</span><i>✳</i>
+        <span>WEB DEVELOPMENT</span><i>✳</i>
+        <span>ARTIFICIAL INTELLIGENCE</span><i>✳</i>
+        <span>CREATIVE CODING</span><i>✳</i>
+        <span>BUILDING PRODUCTS</span><i>✳</i>
+      </div>
     </section>
+
+    <!-- ABOUT -->
+    <section class="section container" id="about">
+      <div class="section-heading reveal">
+        <span class="section-label">01 / THE PERSON BEHIND IT</span>
+        <h2>A little bit about <span>me.</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-main reveal">
+          <p class="about-lead">
+            I believe the best way to learn technology is to
+            <span>build with it.</span>
+          </p>
+
+          <p>
+            I'm a B.Tech Computer Science student specialising in
+            Artificial Intelligence and Machine Learning. I enjoy
+            exploring how software works, experimenting with new ideas,
+            and creating things that solve real problems.
+          </p>
+
+          <p>
+            From web applications to AI-powered experiments, every
+            project is another opportunity to learn something new.
+          </p>
+        </div>
+
+        <div class="about-side reveal">
+          <div class="info-card">
+            <span class="info-icon">⌘</span>
+            <div>
+              <h3>Currently studying</h3>
+              <p>B.Tech CSE · AI & ML</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon">⌁</span>
+            <div>
+              <h3>Exploring</h3>
+              <p>Web development, AI & software</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon">✳</span>
+            <div>
+              <h3>My approach</h3>
+              <p>Learn by building and experimenting</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-label">02 / WHAT I DO</span>
+          <h2>Ideas worth <span>building.</span></h2>
+          <p class="section-description">
+            A few areas where I spend my time creating and experimenting.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-number">01</span>
+            <div class="service-icon">⌘</div>
+            <h3>Web Development</h3>
+            <p>
+              Clean, responsive websites and digital experiences
+              designed to be useful and easy to navigate.
+            </p>
+            <span class="service-arrow">↗</span>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-number">02</span>
+            <div class="service-icon">✳</div>
+            <h3>AI & Experiments</h3>
+            <p>
+              Exploring artificial intelligence, automation,
+              and creative ways to solve everyday problems.
+            </p>
+            <span class="service-arrow">↗</span>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-number">03</span>
+            <div class="service-icon">▤</div>
+            <h3>Digital Products</h3>
+            <p>
+              Building small tools, useful resources, and
+              ideas that make digital life a little easier.
+            </p>
+            <span class="service-arrow">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section container" id="projects">
+      <div class="section-heading reveal">
+        <span class="section-label">03 / SELECTED WORK</span>
+        <h2>Things I've <span>built.</span></h2>
+        <p class="section-description">
+          A growing collection of projects, experiments, and ideas.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card project-featured reveal">
+          <div class="project-visual attendance-visual">
+            <div class="mock-window">
+              <div class="mock-top">
+                <span></span><span></span><span></span>
+                <small>Attendance Calculator</small>
+              </div>
+              <div class="mock-content">
+                <span class="mock-caption">YOUR ATTENDANCE</span>
+                <strong>78.23<span>%</span></strong>
+                <div class="mock-progress"><i></i></div>
+                <div class="mock-stats">
+                  <span>Present <b>97</b></span>
+                  <span>Total <b>124</b></span>
+                </div>
+              </div>
+            </div>
+            <span class="visual-label">01 — WEB APP</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-meta">
+              <span>PRODUCTIVITY</span>
+              <span>2026</span>
+            </div>
+            <h3>Attendance Calculator</h3>
+            <p>
+              A simple tool to track attendance, calculate percentages,
+              and understand how many classes you need to attend.
+            </p>
+            <a href="https://github.com/Aryan-9907/Attendance-Calculator"
+               target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-visual weather-visual">
+            <div class="weather-sun">☀</div>
+            <div class="weather-copy">
+              <span>WEATHERGPT</span>
+              <strong>Weather,<br>with insight.</strong>
+              <small>Weather information · AI assistance</small>
+            </div>
+            <span class="visual-label">02 — HACKATHON</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-meta">
+              <span>AI · WEATHER</span>
+              <span>2026</span>
+            </div>
+            <h3>WeatherGPT</h3>
+            <p>
+              A weather application concept with an AI assistant
+              designed to make useful weather information accessible.
+            </p>
+            <a href="https://github.com/Aryan-9907"
+               target="_blank" rel="noopener noreferrer" class="project-link">
+              Explore GitHub <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-visual game-visual">
+            <div class="game-shapes">
+              <span>✳</span><span>◈</span><span>⌘</span>
+            </div>
+            <div class="game-copy">
+              <span>GAME EXPERIMENTS</span>
+              <strong>Play. Connect.<br>Repeat.</strong>
+            </div>
+            <span class="visual-label">03 — GAME DEV</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-meta">
+              <span>GODOT · MULTIPLAYER</span>
+              <span>2026</span>
+            </div>
+            <h3>Local Multiplayer Game</h3>
+            <p>
+              Experimenting with a multiplayer party game that
+              connects devices over a local Wi-Fi network.
+            </p>
+            <a href="https://github.com/Aryan-9907"
+               target="_blank" rel="noopener noreferrer" class="project-link">
+              Explore GitHub <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="github-more reveal">
+        <span>More experiments are in progress.</span>
+        <a href="https://github.com/Aryan-9907"
+           target="_blank" rel="noopener noreferrer">
+          Find me on GitHub ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-content reveal">
+        <span class="section-label">04 / YOUR TURN</span>
+        <h2>Have an idea?<br><span>Let's make it real.</span></h2>
+        <p>
+          Interested in collaborating, discussing a project,
+          or simply talking about technology?
+        </p>
+
+        <a href="https://github.com/Aryan-9907"
+           target="_blank" rel="noopener noreferrer"
+           class="button button-light">
+          Connect on GitHub <span>↗</span>
+        </a>
+      </div>
+      <div class="contact-decoration">A.</div>
+    </section>
+
   </main>
 
-  <footer>ARYANCREATES ♛ <span>Made with curiosity. © 2026</span></footer>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="logo footer-logo" href="#home">
+        ARYAN<span>CREATES</span><span class="crown">♛</span>
+      </a>
+
+      <p>Made with curiosity and a little bit of code.</p>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> AryanCreates</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>

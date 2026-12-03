@@ -1,14 +1,4 @@
-{
-  "name": "aryancreates",
-  "compatibility_date": "2026-12-03",
-  "assets": {
-    "directory": ".",
-    "not_found_handling": "404-page"
-  }
-}
-EOFcd ~/Desktop/aryancreates
 
-cat > wrangler.jsonc <<'EOF'
 {
   "name": "aryancreates",
   "compatibility_date": "2026-12-03",

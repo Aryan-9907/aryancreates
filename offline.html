@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131118">
+  <meta name="robots" content="noindex">
+
+  <title>You're offline — AryanCreates</title>
+  <meta name="description" content="The AryanCreates offline screen. Reconnect to continue exploring.">
+
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+  <!-- No external fonts here: this page must work without a connection. -->
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- Apply the saved theme before paint so the offline screen matches the site. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("aryancreates-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
+      } catch (error) {
+        theme = "light";
+      }
+      root.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", theme === "dark" ? "#131118" : "#faf9f6");
+      }
+    })();
+  </script>
+</head>
+
+<body class="is-offline">
+
+  <main class="offline-screen offline-screen--page" aria-labelledby="offline-title">
+    <a class="offline-logo" href="/">ARYAN<span>CREATES</span></a>
+
+    <div class="offline-visual" aria-hidden="true">
+      <span class="offline-ring ring-1">
+        <svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="49"></circle></svg>
+      </span>
+      <span class="offline-ring ring-2"></span>
+      <span class="offline-ring ring-3"></span>
+      <span class="offline-dot offline-dot--1"></span>
+      <span class="offline-dot offline-dot--2"></span>
+      <span class="offline-dot offline-dot--3"></span>
+      <span class="offline-core">!</span>
+    </div>
+
+    <p class="offline-kicker">SIGNAL LOST</p>
+    <h1 id="offline-title">You're offline.</h1>
+    <p class="offline-message" id="offline-message">
+      The internet took a short break. Your connection dropped, but this page is
+      still here. Reconnect and pick up where you left off.
+    </p>
+
+    <div class="offline-actions">
+      <button class="button button-primary" type="button" id="offline-retry">Try again</button>
+      <a class="button button-secondary" href="/">Go to homepage</a>
+    </div>
+
+    <p class="offline-hint">No ads. No tracking here. Just a pause until the signal returns.</p>
+  </main>
+
+  <script>
+    // This page is intentionally tiny and dependency-free.
+    (function () {
+      var retryButton = document.getElementById("offline-retry");
+      var message = document.getElementById("offline-message");
+
+      if (retryButton) {
+        retryButton.addEventListener("click", function () {
+          if (navigator.onLine) {
+            window.location.href = "/";
+            return;
+          }
+
+          if (message) {
+            message.textContent =
+              "Still offline. Check your Wi-Fi or mobile data, then try again.";
+          }
+        });
+      }
+
+      // When the connection returns, take the visitor back to the site.
+      window.addEventListener("online", function () {
+        window.location.href = "/";
+      });
+    })();
+  </script>
+
+</body>
+</html>

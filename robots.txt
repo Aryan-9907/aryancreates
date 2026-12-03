@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# The article template is a source file, not a published page.
+Disallow: /blog/posts/_template.html
+
+Sitemap: https://www.aryancreates.in/sitemap.xml

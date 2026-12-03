@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="AryanCreates — Ideas into digital experiences">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf9f6"/>
+      <stop offset="1" stop-color="#eee9fb"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7254c5"/>
+      <stop offset="1" stop-color="#b07aa8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="985" cy="150" r="235" fill="#eee9fb"/>
+  <circle cx="985" cy="150" r="160" fill="none" stroke="#d8cdf4" stroke-width="2"/>
+  <circle cx="985" cy="150" r="92" fill="none" stroke="#d8cdf4" stroke-width="2" stroke-dasharray="8 10"/>
+
+  <text x="84" y="248" font-family="'Space Grotesk', Arial, sans-serif" font-size="30" font-weight="700" fill="#7254c5" letter-spacing="8">ARYANCREATES</text>
+  <text x="84" y="350" font-family="'Space Grotesk', Arial, sans-serif" font-size="74" font-weight="700" fill="#242321" letter-spacing="-3">Ideas into digital</text>
+  <text x="84" y="438" font-family="'Space Grotesk', Arial, sans-serif" font-size="74" font-weight="700" fill="url(#accent)" letter-spacing="-3">experiences.</text>
+  <text x="84" y="502" font-family="'DM Sans', Arial, sans-serif" font-size="25" fill="#6f6b64">Websites, useful tools and digital products.</text>
+  <text x="84" y="570" font-family="'DM Sans', Arial, sans-serif" font-size="21" fill="#8b70d6">aryancreates.in</text>
+
+  <text x="985" y="185" text-anchor="middle" font-family="'Space Grotesk', Arial, sans-serif" font-size="120" font-weight="700" fill="#8b70d6">A.</text>
+</svg>

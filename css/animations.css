@@ -1,0 +1,258 @@
+/* ==========================================================================
+   ARYANCREATES — ANIMATIONS
+   All motion is CSS-first and limited to opacity and transform where possible.
+   Everything here is disabled by the prefers-reduced-motion block at the end.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Keyframes
+   -------------------------------------------------------------------------- */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tag-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(var(--tag-rotate, 0deg));
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(110, 174, 128, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(110, 174, 128, 0);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes offline-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes offline-orbit {
+  from {
+    transform: rotate(var(--orbit-start, 0deg)) translateX(var(--orbit-radius, 86px));
+  }
+  to {
+    transform: rotate(calc(var(--orbit-start, 0deg) + 360deg)) translateX(var(--orbit-radius, 86px));
+  }
+}
+
+@keyframes offline-dash {
+  to {
+    stroke-dashoffset: -80;
+  }
+}
+
+@keyframes offline-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Scroll reveal
+   Elements only start hidden when JavaScript is available (the inline head
+   script adds .js to <html>). Without JavaScript every card stays visible.
+   -------------------------------------------------------------------------- */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero artwork and marquee
+   -------------------------------------------------------------------------- */
+
+.art-orbit {
+  animation: orbit-spin 30s linear infinite;
+}
+
+.orbit-two {
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+.floating-tag {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.tag-bottom {
+  animation-delay: -3.5s;
+}
+
+.art-live i {
+  animation: pulse-dot 2.6s ease-in-out infinite;
+}
+
+.marquee-track {
+  animation: marquee 42s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   4. Page transitions (progressive enhancement)
+   Supported browsers animate same-origin page loads. Others simply navigate.
+   -------------------------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.16s ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.24s ease both;
+}
+
+/* --------------------------------------------------------------------------
+   5. Theme switching
+   A short, targeted transition avoids a heavy full-page repaint.
+   -------------------------------------------------------------------------- */
+
+.theme-switching body,
+.theme-switching .site-header,
+.theme-switching .announcement,
+.theme-switching .card,
+.theme-switching .button,
+.theme-switching .legal-section,
+.theme-switching .form,
+.theme-switching .form-field input,
+.theme-switching .form-field textarea,
+.theme-switching .form-field select,
+.theme-switching .page-hero,
+.theme-switching .section--alt,
+.theme-switching .site-footer {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   6. Offline screen
+   The orbit dots use a single transform animation; no filters or large
+   shadows are animated.
+   -------------------------------------------------------------------------- */
+
+.offline-core {
+  animation: offline-pulse 3.4s ease-in-out infinite;
+}
+
+.offline-dot {
+  animation: offline-orbit var(--orbit-speed, 14s) linear infinite;
+}
+
+.offline-dot--2 {
+  animation-direction: reverse;
+}
+
+.offline-dot--3 {
+  animation-duration: 24s;
+}
+
+.offline-ring circle {
+  animation: offline-dash 9s linear infinite;
+}
+
+.offline-screen.is-shaking {
+  animation: offline-shake 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   7. Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track,
+  .art-orbit,
+  .floating-tag,
+  .offline-dot,
+  .offline-core {
+    animation: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+
+  <title>Privacy Policy — AryanCreates</title>
+  <meta name="description" content="Privacy Policy for AryanCreates, covering analytics, cookies, local theme storage, offline caching and third-party services.">
+  <link rel="canonical" href="https://www.aryancreates.in/legal/privacy.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AryanCreates">
+  <meta property="og:title" content="Privacy Policy — AryanCreates">
+  <meta property="og:description" content="How AryanCreates handles information, analytics, cookies and local storage.">
+  <meta property="og:url" content="https://www.aryancreates.in/legal/privacy.html">
+  <meta property="og:image" content="https://www.aryancreates.in/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy — AryanCreates">
+  <meta name="twitter:description" content="How AryanCreates handles information, analytics, cookies and local storage.">
+  <meta name="twitter:image" content="https://www.aryancreates.in/assets/images/og-cover.jpg">
+
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Apply the saved theme before paint to avoid a flash of the wrong colours. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("aryancreates-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
+      } catch (error) {
+        theme = "light";
+      }
+      root.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", theme === "dark" ? "#131118" : "#faf9f6");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/animations.css">
+
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/navigation.js" defer></script>
+  <script src="/js/main.js" defer></script>
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PZBJNZDH');
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+
+<body id="top">
+
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZBJNZDH"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span class="status-dot" aria-hidden="true"></span>
+    Building things, learning constantly.
+    <span class="announcement-extra">Welcome to my corner of the internet.</span>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="logo" href="/" aria-label="AryanCreates home">
+        ARYAN<span>CREATES</span><span class="crown" aria-hidden="true">♛</span>
+      </a>
+
+      <div class="nav-links" id="site-navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/projects/">Projects</a>
+        <a href="/products/">Products</a>
+        <a href="/tools/">Tools</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a class="nav-cta" href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="legal-main" id="main">
+    <header class="legal-title">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/legal/privacy.html" aria-current="page">Privacy Policy</a></li>
+        </ol>
+      </nav>
+
+      <span class="section-label">Site information</span>
+      <h1>Privacy <span>Policy.</span></h1>
+      <p class="legal-meta">Last updated: December 3, 2026</p>
+      <p>
+        This policy describes how AryanCreates handles information when you visit
+        the website, including its analytics, local storage and third-party
+        services. It describes current practices; it is not a guarantee of
+        compliance with any particular law.
+      </p>
+    </header>
+
+    <div class="legal-content">
+      <section class="legal-section">
+        <h2>1. Information that may be processed</h2>
+        <p>
+          When you visit the website, technical and usage information may be
+          processed, such as pages viewed, referring page, interactions,
+          approximate location, browser and device details, and timestamps.
+          Google Analytics may also use online identifiers. The exact data depends
+          on the active tag and account settings.
+        </p>
+        <p>
+          The website does not currently provide user accounts, payments or a
+          message-sending backend. The contact form opens your own email app; the
+          website itself does not receive or store the message you write there.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. Google Analytics 4 and Google Tag Manager</h2>
+        <p>
+          Pages on this website load Google Tag Manager container
+          <strong>GTM-PZBJNZDH</strong>. Google Analytics 4 is identified for this
+          website by Measurement ID <strong>G-WKZM81J2FF</strong>. The published
+          Google Tag Manager configuration controls whether and when the GA4 tag
+          runs, what events it sends and which settings apply.
+        </p>
+        <p>
+          When the GA4 tag is active, Google may process usage and device
+          information to provide reports about how the website is used. Google
+          processes data under its own terms and privacy disclosures. See
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>
+          and
+          <a href="https://support.google.com/analytics/answer/6004245" target="_blank" rel="noopener noreferrer">Google Analytics' data-use information</a>.
+        </p>
+        <p>
+          Tag behaviour, settings and data retention can change. The live Google
+          Tag Manager configuration should be checked when analytics settings are
+          updated.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. Cookies and similar technologies</h2>
+        <p>
+          Google Analytics may use first-party cookies, such as cookies with names
+          beginning with <code>_ga</code>, when its tag is active and configured to
+          use them. These can help distinguish visits and sessions. Google Tag
+          Manager is a tag-management tool; the tags it loads and their settings
+          determine whether analytics cookies or similar technologies are used.
+          The exact cookies, purposes and lifetimes may vary with the published
+          configuration.
+        </p>
+        <p>
+          No cookie notice or preference control is implemented in the current
+          website files. You can manage or delete cookies through your browser
+          settings, though blocking them may affect website features and is not
+          itself a guaranteed opt-out from all analytics processing. Depending on
+          your location, applicable rules may require consent before non-essential
+          analytics technologies are used; the site's consent setup needs review
+          for the regions it serves.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>4. Local storage and offline cache</h2>
+        <p>
+          The website stores your light or dark theme choice in your browser's
+          local storage under the key <code>aryancreates-theme</code>. This keeps
+          the selected theme consistent between pages and visits. It is not used
+          for advertising or cross-site tracking.
+        </p>
+        <p>
+          The website also registers a service worker to support offline viewing.
+          It stores a small copy of pages, styles, scripts and icons in your
+          browser's cache (names beginning with <code>aryancreates-</code>) so the
+          animated offline screen can appear when there is no connection. You can
+          remove this data at any time by clearing site data in your browser.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. Why information is used</h2>
+        <p>
+          Analytics information, if collected, is used to understand general
+          website use and help maintain or improve the site. Information may also
+          be processed as needed to protect the website, address technical issues
+          or meet legal obligations. Theme preferences and offline caches are used
+          only to provide the features described above.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>6. Third-party services</h2>
+        <p>
+          The website references Google Tag Manager, Google Analytics 4 and Google
+          Fonts. It is hosted using Cloudflare and links to GitHub and Netlify.
+          Loading these services can involve requests to those providers and
+          processing under their terms and privacy practices. Visiting a linked
+          website is subject to that website's own policies. AryanCreates does not
+          control those third-party services.
+        </p>
+        <p>
+          If you use the contact form, your email app and email provider handle the
+          message. The message is not routed through this website.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>7. Sharing, storage and international processing</h2>
+        <p>
+          Information collected through Google Analytics is made available to
+          Google as the analytics service provider and may be processed on Google's
+          systems, potentially in countries other than where you live. The exact
+          retention period and processing locations depend on the active Google
+          account and tag settings. Consult Google's disclosures for details about
+          its handling of data.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>8. Your choices and privacy rights</h2>
+        <p>
+          You can adjust browser settings to limit cookies and local storage, and
+          can use Google's
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Analytics opt-out browser add-on</a>
+          where available. Depending on where you live, you may have rights to
+          access, correct, delete or object to certain processing.
+        </p>
+        <p>
+          To make a privacy request, email
+          <a href="mailto:aryankumar.1st@gmail.com">aryankumar.1st@gmail.com</a>.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>9. Advertising</h2>
+        <p>
+          This website does not display advertising and does not intentionally use
+          advertising or remarketing tags. It is designed to be ad-free. If that
+          ever changes, this policy and any required consent controls will be
+          updated before the change goes live.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>10. Children's privacy</h2>
+        <p>
+          This website is not designed to knowingly collect personal information
+          from children. If you believe information relating to a child has been
+          provided to the site operator, contact the operator using the details
+          below so the matter can be reviewed.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>11. Changes to this policy</h2>
+        <p>
+          This policy may be updated when the website's features, analytics
+          configuration or legal requirements change. The latest version and its
+          update date will be posted on this page.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>12. Contact</h2>
+        <p>
+          For privacy questions or requests, email
+          <a href="mailto:aryankumar.1st@gmail.com">aryankumar.1st@gmail.com</a>,
+          use the <a href="/contact/">contact page</a>, or visit the
+          <a href="https://github.com/Aryan-9907" target="_blank" rel="noopener noreferrer">GitHub profile</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo footer-logo" href="/" aria-label="AryanCreates home">
+            ARYAN<span>CREATES</span><span class="crown" aria-hidden="true">♛</span>
+          </a>
+          <p>Websites, useful tools and digital products. Built with curiosity and a little bit of code.</p>
+          <a class="text-link" href="https://github.com/Aryan-9907" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <nav class="footer-col" aria-label="Explore">
+          <h2>Explore</h2>
+          <div class="footer-links">
+            <a href="/services/">Services</a>
+            <a href="/projects/">Projects</a>
+            <a href="/products/">Products</a>
+            <a href="/tools/">Tools</a>
+          </div>
+        </nav>
+
+        <nav class="footer-col" aria-label="More">
+          <h2>More</h2>
+          <div class="footer-links">
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
+
+        <nav class="footer-col" aria-label="Legal">
+          <h2>Legal</h2>
+          <div class="footer-links">
+            <a href="/legal/terms.html">Terms of Service</a>
+            <a href="/legal/privacy.html" aria-current="page">Privacy Policy</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> AryanCreates · No ads, no clutter.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

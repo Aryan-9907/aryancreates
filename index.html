@@ -1,56 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-
-  <title>Hello World</title>
-  <meta name="description" content="Hello World.">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
-
-  <style>
-    /* ---------------------------------------------------------------
-       Hello World — the entire site is this one self-contained page.
-       No external fonts, scripts, analytics or assets required.
-       --------------------------------------------------------------- */
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      padding: 24px;
-      color: #171717;
-      background: #faf9f6;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(40px, 10vw, 88px);
-      font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      text-align: center;
-      text-wrap: balance;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daybook — plan it, do it, rest</title>
+<meta name="description" content="Daybook is a colourful, local-first personal planner for tasks, calendar, money, routines, goals and journal. No sign-ups, no clutter.">
+<meta name="theme-color" content="#f4f0ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+<style>
+:root{--bg:#f4f0ff;--card:#fffdf8;--ink:#14122b;--mute:#5b5780;--dot:#d6cef5;--blue:#3347ff;--pink:#ff5c9a;--sun:#ffc928;--mint:#2fd6a0;--lav:#b388ff;--lime:#c6f432;--sky:#19c3ff;--c1:#ffe27a;--c2:#ffc4de;--c3:#bfe3ff;--c4:#c4f5dc;--c5:#e2d4ff;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.3px,transparent 1.4px);background-size:24px 24px;color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.big,.disp{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;margin:0;letter-spacing:-.035em}
+a{color:inherit;text-decoration:none}
+.bd{border:2px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:14px 26px;font:700 16px "Instrument Sans",sans-serif;box-shadow:4px 4px 0 var(--blue);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue)}.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--blue)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}.btn.alt:hover{box-shadow:6px 6px 0 var(--ink)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;background:var(--lime);border:2px solid var(--ink);border-radius:10px;padding:4px 14px;transform:rotate(-3deg);display:inline-block}
+nav .btn{padding:9px 20px;font-size:14px;box-shadow:3px 3px 0 var(--pink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:36px 0 56px}
+.hero h1{font-size:clamp(52px,9vw,116px);font-weight:800;line-height:.92}
+.hero h1 span{display:block}.u{text-decoration:underline wavy var(--pink);text-decoration-thickness:5px;text-underline-offset:10px}
+.hero p{font-size:20px;color:var(--mute);margin:22px 0 28px;max-width:400px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.star{display:inline-block;color:var(--blue);animation:spin 14s linear infinite}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fc{min-width:0;overflow:hidden;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:16px;animation:flo 6s ease-in-out infinite alternate}
+.fc:nth-child(odd){rotate:-1.2deg}.fc:nth-child(even){rotate:1.2deg;animation-delay:-3s}.fc.w2{grid-column:span 2;rotate:0deg}
+.fc .big{font-size:clamp(30px,5vw,44px)}
+.fc .row{flex-wrap:nowrap;justify-content:space-between}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
+.big{font-weight:800;font-size:44px;line-height:1}
+.tick{overflow:hidden;background:var(--ink);color:#fff;border-block:2px solid var(--ink);white-space:nowrap;transform:rotate(-1.2deg);margin:10px -10px}
+.tick div{display:inline-block;padding:14px 0;font:800 22px "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:.04em;animation:mq 45s linear infinite}
+.tick b{color:var(--lime);margin:0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:60px 0 20px}
+.st{text-align:center}.st .big{font-size:clamp(46px,7vw,84px)}.st .lbl{margin-top:6px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:30px 0 60px}
+.t{background:var(--card);border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:20px;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.t:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:8px 8px 0 var(--ink)}
+.t h3{font-size:22px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.t h3 i{font:600 11px "Instrument Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px}
+.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}.s7{grid-column:span 7}.r2{grid-row:span 2}
+.y{background:var(--c1)}.p{background:var(--c2)}.k{background:var(--c3)}.m{background:var(--c4)}.v{background:var(--c5)}
+.it{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1.5px dashed rgba(20,18,43,.25);font-weight:500;font-size:15px}.it:first-of-type{border-top:0}
+.ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:#fff;flex:none}.ck.d{background:var(--mint)}
+.d+span{text-decoration:line-through;opacity:.72}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ch{margin-left:auto;font-size:10px;font-weight:700;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:99px;padding:1px 8px}
+.bar{display:flex;height:16px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff;margin:14px 0 10px}
+.bar i{display:block;transform-origin:left}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;font-weight:600}
+.cal span{aspect-ratio:1;border:1.5px solid var(--ink);border-radius:8px;background:#fff;display:flex;align-items:flex-start;padding:3px 4px;position:relative}
+.cal .h{border:0;background:none;aspect-ratio:auto;color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.cal .e{background:var(--sun)}.cal .n{background:var(--blue);color:#fff}.cal .z{background:var(--pink)}.cal .g{background:var(--mint)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.cols div{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px}.cols .big{font-size:34px}
+.wk{display:flex;gap:8px;align-items:flex-end;height:120px}.wk i{flex:1;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--lime);transform-origin:bottom}
+.dy{display:flex;gap:8px;margin-top:6px;font-size:11px;font-weight:700;text-align:center}.dy span{flex:1}
+.pg{height:16px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:6px 0 14px}.pg i{display:block;height:100%;transform-origin:left}
+.gl{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.mo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:28px}.dr{flex-wrap:wrap}.t,.it span{min-width:0}.mo span{padding:2px 6px;border-radius:12px;border:2px solid transparent}.mo .on{border-color:var(--ink);background:#fff;transform:rotate(-6deg)}
+.dr{display:flex;gap:5px;margin-top:10px}.dr i{width:22px;height:30px;border:2px solid var(--ink);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#fff}.dr .f{background:var(--sky)}
+.jn{border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.55);padding:9px 12px;margin-top:8px;font-size:14px}
+.ln{height:8px;border-radius:9px;background:rgba(20,18,43,.18);margin:9px 0}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px 0 70px}
+.chips span{border:2px solid var(--ink);border-radius:99px;padding:10px 20px;font:700 18px "Bricolage Grotesque",sans-serif;box-shadow:3px 3px 0 var(--ink);transition:transform .2s}.chips span:hover{transform:translateY(-4px) rotate(-3deg)}
+.cta{background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:32px;box-shadow:8px 8px 0 var(--ink);text-align:center;padding:64px 24px;margin-bottom:60px;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(44px,8vw,96px);font-weight:800;line-height:.95}.cta .btn{background:var(--lime);color:var(--ink);box-shadow:5px 5px 0 var(--ink);margin-top:28px;font-size:18px}.cta .btn:hover{box-shadow:8px 8px 0 var(--ink)}
+.cta .star{position:absolute;font-size:90px;color:var(--sun);left:6%;top:10%}.cta .star.b{left:auto;right:7%;top:auto;bottom:12%;color:var(--pink);animation-direction:reverse}
+footer{padding:0 0 44px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--mute);font-size:14px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
+.js .rv .bar i,.js .rv .wk i,.js .rv .pg i{transform:scale(0);transition:transform .9s .25s cubic-bezier(.3,.7,.2,1)}.js .rv.in .bar i,.js .rv.in .pg i{transform:scaleX(1)}.js .rv.in .wk i{transform:scaleY(1)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes mq{to{transform:translateX(-50%)}}@keyframes flo{to{translate:0 -12px}}
+.pg i{transform-origin:left}
+.js .rv .bar i,.js .rv .pg i{transform:scaleX(0)}.js .rv .wk i{transform:scaleY(0)}
+.js .rv svg circle:nth-child(2){stroke-dashoffset:289;transition:stroke-dashoffset 1.5s .35s cubic-bezier(.3,.7,.2,1)}.js .rv.in svg circle:nth-child(2){stroke-dashoffset:81}
+.js .rv .it,.js .rv .jn,.js .rv .gl{opacity:0;transform:translateX(-18px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.js .rv .cal span,.js .rv .mo span,.js .rv .dr i{opacity:0;scale:.3;transition:opacity .4s,scale .5s cubic-bezier(.3,1.6,.5,1),background .4s}
+.js .rv .dr .f{background:#fff}.js .rv.in .dr .f{background:var(--sky)}
+.js .rv.in .it,.js .rv.in .jn,.js .rv.in .gl{opacity:1;transform:none}
+.js .rv.in .cal span,.js .rv.in .mo span,.js .rv.in .dr i{opacity:1;scale:1}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.s5,.s4,.s3,.s7{grid-column:span 12}.r2{grid-row:auto}.cols{grid-template-columns:repeat(2,1fr)}.cta .star{font-size:50px}}
+@media(max-width:480px){.fc{padding:12px}.fc .big{font-size:28px}.mo{font-size:21px;gap:2px}.mo span{padding:1px 3px}.dr{gap:3px}.dr i{width:16px;height:24px}.cta .star{display:none}.big{font-size:38px}.hero p{font-size:17px}footer{flex-direction:column;gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .rv .bar i,.js .rv .wk i,.js .rv .pg i{transform:none}.js .rv .it,.js .rv .jn,.js .rv .gl,.js .rv .cal span,.js .rv .mo span,.js .rv .dr i{opacity:1;transform:none;scale:1}.js .rv svg circle:nth-child(2){stroke-dashoffset:81}}
+</style>
 </head>
-
 <body>
-  <main>
-    <h1>Hello World</h1>
-  </main>
+<div class="w">
+<nav><a class="logo" href="#">Daybook</a><a class="btn" href="code.html" >Preview ↗</a></nav>
+</div>
+
+<main id="main">
+<div class="w">
+<section class="hero">
+<div>
+<h1><span>Plan it.</span><span class="u">Do it.</span><span>Rest <b class="star">✺</b></span></h1>
+<p>One planner. Nine spaces. Zero clutter.</p>
+<div class="row"><a class="btn" href="code.html" >Preview planner →</a><a class="btn alt" href="#inside">See inside</a></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="fc y"><div class="lbl">Today</div><div class="row"><div><div class="big">13/18</div><div class="lbl" style="margin:4px 0 0">Done</div></div><svg width="64" height="64" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(20,18,43,.15)" stroke-width="11"/><circle cx="55" cy="55" r="46" fill="none" stroke="#3347ff" stroke-width="11" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="81" transform="rotate(-90 55 55)"/></svg></div></div>
+<div class="fc k"><div class="lbl">Left this month</div><div class="big">$1,120</div><div class="bar"><i style="width:48%;background:var(--mint)"></i><i style="width:30%;background:var(--blue)"></i><i style="width:12%;background:var(--pink)"></i></div><div class="lbl" style="margin:0">Income $6,700</div></div>
+<div class="fc v w2"><div class="lbl">Next up</div><div class="it"><i class="ck d"></i><span>Ship landing page</span><b class="ch" style="background:var(--pink)">High</b></div><div class="it"><i class="ck"></i><span>Review designs</span><b class="ch">11:30</b></div><div class="it"><i class="ck"></i><span>Evening walk</span><b class="ch">Low</b></div></div>
+<div class="fc p"><div class="lbl">Mood</div><div class="mo"><span>😞</span><span>😐</span><span>🙂</span><span class="on">😄</span><span>🤩</span></div><div class="dr"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+<div class="fc m"><div class="lbl">Focus</div><div class="big">25:00</div><div class="pg" style="margin:12px 0 0"><i style="width:60%;background:var(--ink)"></i></div></div>
+<div class="fc y"><div class="lbl">Fitness · 312 min</div><div class="wk" style="height:70px"><i style="height:55%"></i><i style="height:90%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:100%;background:var(--pink)"></i><i style="height:45%"></i></div></div>
+<div class="fc k"><div class="lbl">Goals</div><div class="gl"><span>Run 10k</span><span>80%</span></div><div class="pg" style="margin-bottom:8px"><i style="width:80%;background:var(--blue)"></i></div><div class="gl"><span>Save $5k</span><span>100%</span></div><div class="pg" style="margin:6px 0 0"><i style="width:100%;background:var(--mint)"></i></div></div>
+</div>
+</section>
+</div>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<div class="w">
+<section class="stats">
+<div class="st rv"><div class="big" data-n="9">0</div><div class="lbl">Spaces</div></div>
+<div class="st rv"><div class="big" data-n="365">0</div><div class="lbl">Days</div></div>
+<div class="st rv"><div class="big" data-n="24">0</div><div class="lbl">Sounds</div></div>
+<div class="st rv"><div class="big" data-n="0">0</div><div class="lbl">Sign-ups</div></div>
+</section>
+
+<section class="bento" id="inside">
+<h2 class="sr">A look inside the planner</h2>
+<div class="t y s5 r2 rv"><h3>Today <i>Dec 7</i></h3>
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><div><div class="big">72%</div><div class="lbl">13 of 18 done</div></div><svg width="96" height="96" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(20,18,43,.15)" stroke-width="9"/><circle cx="55" cy="55" r="46" fill="none" stroke="#ff5c9a" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="81" transform="rotate(-90 55 55)"/></svg></div>
+<div class="it"><i class="ck d"></i><span>Wake up, stretch</span><b class="ch">6:00</b></div>
+<div class="it"><i class="ck d"></i><span>Team stand-up</span><b class="ch">9:30</b></div>
+<div class="it"><i class="ck d"></i><span>Ship landing page</span><b class="ch" style="background:var(--pink)">High</b></div>
+<div class="it"><i class="ck"></i><span>Review designs</span><b class="ch">Med</b></div>
+<div class="it"><i class="ck"></i><span>Evening walk</span><b class="ch">Low</b></div>
+<div class="it"><i class="ck"></i><span>Read 10 pages</span><b class="ch">21:00</b></div>
+<div class="it"><i class="ck"></i><span>Plan tomorrow</span><b class="ch">22:00</b></div></div>
+
+<div class="t m s4 rv"><h3>Money <i>Dec</i></h3><div class="lbl">Left this month</div><div class="big">$1,120</div>
+<div class="bar"><i style="width:34%;background:var(--mint)"></i><i style="width:26%;background:var(--blue)"></i><i style="width:14%;background:var(--sun)"></i><i style="width:10%;background:var(--pink)"></i></div>
+<div class="lg"><span>● Groceries $1,500</span><span>● Rent $1,685</span><span>● Fun $300</span></div></div>
+
+<div class="t p s3 rv"><h3>Mood</h3><div class="mo"><span>😞</span><span>😐</span><span>🙂</span><span class="on">😄</span><span>🤩</span></div><div class="lbl" style="margin-top:14px">Water 5/8</div><div class="dr"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+
+<div class="t k s5 rv"><h3>Calendar <i>2026</i></h3><div class="cal" id="cal"></div></div>
+
+<div class="t v s7 rv"><h3>Work <i>This week</i></h3>
+<div class="cols"><div><div class="lbl">Open</div><div class="big">14</div></div><div><div class="lbl">Done</div><div class="big">31</div></div><div><div class="lbl">Overdue</div><div class="big">2</div></div><div><div class="lbl">High</div><div class="big">4</div></div></div>
+<div class="it"><i class="ck"></i><span>Client proposal</span><b class="ch" style="background:var(--pink)">High</b></div>
+<div class="it"><i class="ck"></i><span>Invoice run</span><b class="ch" style="background:var(--sun)">Med</b></div>
+<div class="it"><i class="ck"></i><span>Inbox zero</span><b class="ch">Low</b></div></div>
+
+<div class="t y s4 rv"><h3>Fitness <i>312 min</i></h3><div class="wk"><i style="height:55%"></i><i style="height:90%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:100%;background:var(--pink)"></i><i style="height:45%"></i><i style="height:20%"></i></div><div class="dy"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div>
+
+<div class="t m s4 rv"><h3>Goals</h3>
+<div class="gl"><span>Run 10k</span><span>80%</span></div><div class="pg"><i style="width:80%;background:var(--blue)"></i></div>
+<div class="gl"><span>Read 24 books</span><span>45%</span></div><div class="pg"><i style="width:45%;background:var(--pink)"></i></div>
+<div class="gl"><span>Save $5k 🎉</span><span>100%</span></div><div class="pg" style="margin-bottom:0"><i style="width:100%;background:var(--mint)"></i></div></div>
+
+<div class="t p s4 rv"><h3>Journal <i>Dec 6</i></h3><b style="font:800 20px 'Bricolage Grotesque'">A slow, good Sunday</b><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div>
+<div class="jn"><b>Dec 5</b> · Big launch day</div><div class="jn"><b>Dec 4</b> · Rainy reset</div></div>
+
+<div class="t k s5 rv"><h3>Groceries <i>8 items</i></h3><div class="row" style="gap:8px"><span class="ch" style="margin:0;background:var(--lime);padding:5px 12px;font-size:13px">Oats</span><span class="ch" style="margin:0;background:#fff;padding:5px 12px;font-size:13px">Tofu</span><span class="ch" style="margin:0;background:var(--sun);padding:5px 12px;font-size:13px">Lemons</span><span class="ch" style="margin:0;background:#fff;padding:5px 12px;font-size:13px">Rice</span><span class="ch" style="margin:0;background:var(--pink);padding:5px 12px;font-size:13px">Berries</span><span class="ch" style="margin:0;background:#fff;padding:5px 12px;font-size:13px">Basil</span></div></div>
+
+<div class="t y s3 rv"><h3>Self-care</h3><div class="it"><i class="ck d"></i><span>Cleanser</span></div><div class="it"><i class="ck d"></i><span>Sunscreen</span></div><div class="it"><i class="ck"></i><span>Night cream</span></div></div>
+</section>
+
+<section class="chips rv"><span style="background:var(--c1)">🔊 Sounds</span><span style="background:var(--c2)">🎉 Confetti</span><span style="background:var(--c3)">🌙 Dark mode</span><span style="background:var(--c4)">⏱ Focus timer</span><span style="background:var(--c5)">📄 PDF report</span><span style="background:var(--c1)">📱 Phone ready</span><span style="background:var(--c2)">💾 Auto-save</span></section>
+
+<section class="cta rv"><b class="star">✺</b><b class="star b">✺</b><h2>Start blank.</h2><a class="btn" href="code.html" >Open planner →</a></section>
+</div>
+</main>
+
+<div class="w">
+<footer><span class="disp"><b>Daybook</b></span><span>Plan it · do it · rest · repeat</span><span style="margin-top:12px;font-weight:600;color:var(--ink)">Made with ❤️ by Aryan</span></footer>
+</div>
+<script>
+document.getElementById("tk").innerHTML=Array(13).join("<span>Today<b>✺</b>Work<b>✺</b>Calendar<b>✺</b>Money<b>✺</b>Fitness<b>✺</b>Goals<b>✺</b>Journal<b>✺</b></span>");
+var c=document.getElementById("cal"),h="MTWTFSS".split("").map(function(x){return '<span class="h">'+x+'</span>'}).join(""),ev={2:"e",7:"n",9:"z",12:"g",16:"e",19:"z",23:"g",25:"e",30:"z"};
+for(var i=1;i<=31;i++){h+=(i===1?'<span style="grid-column-start:2"':'<span')+' class="'+(ev[i]||"")+'">'+i+'</span>'}
+c.innerHTML=h;
+function cnt(n,fin,fm){n._t=(n._t||0)+1;var k=n._t,s=performance.now();(function f(t){if(k!==n._t)return;var p=Math.min(1,(t-s)/1300);n.textContent=fm(Math.round(fin*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(s)}
+document.querySelectorAll(".big").forEach(function(b){if(b.closest(".stage"))return;var m=b.textContent.match(/^(\D*)([\d,]+)(\D*)$/);if(m){b._f=+m[2].replace(/,/g,"");b._p=m[1];b._s=m[3]}if(b.dataset.n!==undefined){b._f=+b.dataset.n;b._p=b._s=""}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;if(e.intersectionRatio<.02){t.classList.remove("in");return}if(e.intersectionRatio<.2||t.classList.contains("in"))return;t.classList.add("in");t.querySelectorAll(".big").forEach(function(b){if(b._f!==undefined)cnt(b,b._f,function(v){return b._p+v.toLocaleString("en-US")+b._s})})})},{threshold:[0,.2]});
+document.querySelectorAll(".rv").forEach(function(e,i){e.style.transitionDelay=(i%3)*70+"ms";
+e.querySelectorAll(".bar i,.pg i,.wk i").forEach(function(c,j){c.style.transitionDelay=(.3+j*.12)+"s"});
+e.querySelectorAll(".it,.jn,.gl").forEach(function(c,j){c.style.transitionDelay=(.3+j*.08)+"s"});
+e.querySelectorAll(".cal span:not(.h),.dr i,.mo span").forEach(function(c,j){c.style.transitionDelay=(.3+j*.035)+"s"});io.observe(e)});
+</script>
 </body>
 </html>
